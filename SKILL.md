@@ -19,12 +19,12 @@ This skill provides a convenient interface to `yt-dlp`, a powerful command-line 
 
 ## Commands
 
-### `scripts/download`
+### `scripts/download.sh`
 The primary entry point. It wraps `yt-dlp` with sensible defaults for high-quality archiving.
 
 **Syntax:**
 ```bash
-./scripts/download <URL> [OPTIONS]
+./scripts/download.sh <URL> [OPTIONS]
 ```
 
 **Defaults:**
@@ -36,29 +36,34 @@ The primary entry point. It wraps `yt-dlp` with sensible defaults for high-quali
 
 1.  **Download a single video (best quality):**
     ```bash
-    scripts/download "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    scripts/download.sh "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     ```
 
 2.  **Download a playlist:**
     ```bash
-    scripts/download "https://www.youtube.com/playlist?list=PL..."
+    scripts/download.sh "https://www.youtube.com/playlist?list=PL..."
     ```
 
 3.  **Extract Audio (MP3):**
     ```bash
-    scripts/download "URL" -x --audio-format mp3
+    scripts/download.sh "URL" -x --audio-format mp3
     ```
 
 4.  **Download specific resolution (e.g., 1080p):**
     ```bash
-    scripts/download "URL" -f "bv*[height<=1080]+ba/b[height<=1080]"
+    scripts/download.sh "URL" -f "bv*[height<=1080]+ba/b[height<=1080]"
     ```
 
 5.  **Use Cookies (for age-restricted/premium content):**
     *Note: Requires browser cookies exported to a file or accessed directly.*
     ```bash
-    scripts/download "URL" --cookies-from-browser chrome
+    scripts/download.sh "URL" --cookies-from-browser chrome
     ```
+
+## Installation & Security
+This skill relies on `yt-dlp` and `ffmpeg` being installed on the host system.
+- **Official Sources Only**: Install via `pip install yt-dlp` or your system package manager (`apt`, `brew`). Avoid running curl scripts from untrusted sources.
+- **Cookies**: Use `--cookies-from-browser` with caution. For autonomous agents, prefer exporting a `cookies.txt` file manually to limit access to your active browser session.
 
 ## Reference Guide
 For advanced usage, see the comprehensive [Usage Guide](references/guide.md).
