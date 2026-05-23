@@ -1,0 +1,4 @@
+interface:
+  display_name: "YT-DLP Wrapper"
+  short_description: "Download videos and audio from YouTube and other sites."
+  default_prompt: "Download this video: [url]"
